@@ -1,0 +1,325 @@
+<odoo>
+    <data>
+
+        <!--SALE ORDER - FORM 	model="ir.ui.view" 	sale.order.form-->
+
+        <record id="sid_sales_unit_price_format.form" model="ir.ui.view">
+            <field name="name">sid_sales_unit_price_format.form</field>
+            <field name="model">sale.order</field>
+            <field name="priority" eval="3001"/>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form[1]/sheet[1]/notebook[1]/page[@name='order_lines']/field[@name='order_line']/tree[1]/field[@name='price_unit']"
+                       position="attributes">
+                    <attribute name="digits">[12,2]</attribute>
+                </xpath>
+                <xpath expr="//form[1]/sheet[1]/notebook[1]/page[@name='order_lines']/field[@name='order_line']/tree[1]/field[@name='purchase_price']"
+                       position="attributes">
+                    <attribute name="digits">[12,2]</attribute>
+                </xpath>
+                <xpath expr="//field[@name='order_line']/form//field[@name='price_unit']" position="attributes">
+                    <attribute name="digits">[12,2]</attribute>
+                </xpath>
+                <xpath expr="//field[@name='order_line']/form//field[@name='purchase_price']" position="attributes">
+                    <attribute name="digits">[12,2]</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!--SALE ORDER - TREE	model="ir.ui.view" 	sale.order.line-->
+
+        <record id="sid_sales_unit_price_format.tree" model="ir.ui.view">
+            <field name="name">sid_sales_unit_price_format.tree</field>
+            <field name="model">sale.order.line</field>
+            <field name="priority" eval="2000"/>
+            <field name="inherit_id" ref="sale.view_order_line_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='price_unit']" position="attributes">
+                    <attribute name="digits">[12,2]</attribute>
+                </xpath>
+                <xpath expr="//field[@name='purchase_price']" position="attributes">
+                    <attribute name="digits">[12,2]</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!--PURCHASE ORDER - FORM   model="ir.ui.view" 	purchase.order.form-->
+
+        <record id="purchase_unit_price_format.form" model="ir.ui.view">
+            <field name="name">purchase_unit_price_format.form</field>
+            <field name="model">purchase.order</field>
+            <field name="priority" eval="1600"/>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='price_unit']" position="attributes">
+                    <attribute name="digits">[12,2]</attribute>
+                </xpath>
+                <xpath expr="//field[@name='order_line']/form//field[@name='price_unit']" position="attributes">
+                    <attribute name="digits">[12,2]</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!--PURCHASE ORDER - TREE   model="ir.ui.view" 	purchase.order.line-->
+
+        <record id="purchase_unit_price_format.tree" model="ir.ui.view">
+            <field name="name">purchase_unit_price_format.tree</field>
+            <field name="model">purchase.order.line</field>
+            <field name="priority" eval="2000"/>
+            <field name="inherit_id" ref="purchase.purchase_order_line_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='price_unit']" position="attributes">
+                    <attribute name="digits">[12,2]</attribute>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>
+
+
+        Odoo Studio: sale.order.form customization
+
+        <data>
+          <xpath expr="//button[@name='__export__.ir_act_server_1270_223c71e6']" position="attributes">
+            <attribute name="groups"/>
+          </xpath>
+          <xpath expr="//field[@name='carrier_id']" position="attributes">
+            <attribute name="attrs">{"readonly": [["state","=","sale"]], "required": ["&amp;",["team_id","=",1],["team_id","=",5]]}</attribute>
+          </xpath>
+          <xpath expr="//field[@name='analytic_account_id']" position="attributes">
+            <attribute name="options">{"no_create":true}</attribute>
+          </xpath>
+        </data>-->
+
+
+        <!--OV - Regulariza factura
+
+        <data>
+          <xpath expr="//field[@name='comparable']" position="after">
+            <field name="x_invoice_out"/>
+          </xpath>
+        </data>-->
+
+        <!--
+                OV - Formato Precios Tree y Form
+        <?xml version="1.0"?>
+        <data>
+          <xpath expr="//form[1]/sheet[1]/notebook[1]/page[@name='order_lines']/field[@name='order_line']/tree[1]/field[@name='price_unit']" position="attributes">
+            <attribute name="digits">[12,2]</attribute>
+          </xpath>
+          <xpath expr="//form[1]/sheet[1]/notebook[1]/page[@name='order_lines']/field[@name='order_line']/tree[1]/field[@name='purchase_price']" position="attributes">
+            <attribute name="digits">[12,2]</attribute>
+          </xpath>
+          <xpath expr="//field[@name='order_line']/form//field[@name='price_unit']" position="attributes">
+            <attribute name="digits">[12,2]</attribute>
+          </xpath>
+          <xpath expr="//field[@name='order_line']/form//field[@name='purchase_price']" position="attributes">
+            <attribute name="digits">[12,2]</attribute>
+          </xpath>
+        </data>-->
+
+
+        <!--
+        OV - Avales
+        <?xml version="1.0"?>
+        <data>
+          <xpath expr="//field[@name='inspection']" position="attributes">
+              <attribute name="widget">boolean_toggle</attribute>
+          </xpath>
+          <xpath expr="//field[@name='inspection']" position="after">
+            <field name="x_aval" widget="boolean_toggle"/>
+          </xpath>
+        </data>-->
+
+        <!--
+        OV - Dossieres
+        <data>
+          <xpath expr="//form/sheet" position="before">
+        &lt;!&ndash;    <br/> &ndash;&gt;
+              <span>
+                <button class="btn-info" icon="fa-plus" name="__export__.ir_act_server_1249_74c622a1" type="action" groups="__export__.res_groups_106_7375280c,sales_team.group_sale_manager" string=" Crear Dossier" />
+              </span>
+              <span>
+                <button class="btn-info" icon="fa-book" name="__export__.ir_act_server_1270_223c71e6" groups="__export__.res_groups_106_7375280c,sales_team.group_sale_manager" type="action" string=" Ver Dossier" />
+              </span>
+          </xpath>
+        </data>-->
+
+        <!--
+        sale.order.line.tree
+        -->
+        <!--
+        OV - Activities
+        <data>
+        <tree>
+          <header>
+              &lt;!&ndash; Botón verde que se muestra cuando 'mecanizar' no está presente &ndash;&gt;
+              <button name="1140" type="action" string="Mecanizado" class="btn-info"/>
+              <button name="1110" type="action" string="Galvanizado" class="btn-info"/>
+              <button name="1522" type="action" string="Cortar" class="btn-info"/>
+          </header>
+        </tree>
+        </data>-->
+
+        <!--
+        OV - Impuestos
+        <data>
+          <xpath expr="//field[@name='price_unit']" position="after">
+            <field name="tax_id" widget="many2many_tags" optional="hide" options="{'no_create': True}" context="{'search_view_ref': 'account.account_tax_view_search'}" domain="[('type_tax_use','=','sale')]" attrs="{'readonly': [('qty_invoiced', '&gt;', 0)]}"/>
+          </xpath>
+          <xpath expr="//field[@name='tax_id']" position="attributes">
+            <attribute name="groups">sales_team.group_sale_salesman</attribute>
+          </xpath>
+          <xpath expr="//field[@name='price_subtotal']" position="before">
+            <field name="untaxed_amount_to_invoice"/>
+            <field name="untaxed_amount_invoiced"/>
+          </xpath>
+          <tree>
+            <header>
+             <button name="1266" confirm="¿Estás seguro de que deseas ejecutar esta acción?" type="action" string="Revisa Facturación" class="oe_button oe_form_button oe_highlight" groups="__export__.res_groups_112_5fc527b2,sales_team.group_sale_manager,purchase.group_purchase_manager,base.group_system"/>
+             &lt;!&ndash; class="btn-link o_web_settings_access_rights" &ndash;&gt;
+            </header>
+          </tree>
+        </data>-->
+
+        <!--
+        OV - decimales precios
+        <data>
+          <xpath expr="//field[@name='price_unit']" position="attributes">
+            <attribute name="digits">[12,2]</attribute>
+          </xpath>
+          <xpath expr="//field[@name='purchase_price']" position="attributes">
+            <attribute name="digits">[12,2]</attribute>
+          </xpath>
+        </data>-->
+
+
+        <!--OV - Varios campos
+        <data>
+          <xpath expr="//field[@name='order_id']" position="before">
+            <field name="sequence" optional="show" widget="handle"/>
+            <field name="product_id" optional="show"/>
+          </xpath>
+          <xpath expr="//field[@name='order_id']" position="before">
+          <xpath expr="//field[@name='order_partner_id']" position="move"/>
+          </xpath>
+          <xpath expr="//field[@name='name']" position="before">
+              <field name="item" optional="show"/>
+              <field name="supplier_delivery_days" optional="show"/>
+              <field name="customer_lead" optional="show"/>
+              <field name="x_sale_line_tags" widget="many2many_tags" readonly="0" string="Actividades" options="{'color_field': 'x_color'}"/>
+          </xpath>
+          <xpath expr="//field[@name='unit_weight']" position="attributes">
+            <attribute name="optional">hide</attribute>
+          </xpath>
+          <xpath expr="//field[@name='price_subtotal']" position="attributes">
+            <attribute name="optional">hide</attribute>
+            <attribute name="groups">!__export__.res_groups_107_41375697</attribute>
+          </xpath>
+          <xpath expr="//field[@name='salesman_id']" position="after">
+            <xpath expr="//field[@name='route_id']" position="move"/>
+          </xpath>
+          <xpath expr="//field[@name='order_partner_id']" position="attributes">
+            <attribute name="optional">hide</attribute>
+          </xpath>
+          <xpath expr="//field[@name='salesman_id']" position="attributes">
+            <attribute name="optional">hide</attribute>
+          </xpath>
+          <xpath expr="//field[@name='calculated_date']" position="attributes">
+            <attribute name="readonly">0</attribute>
+          </xpath>
+          <xpath expr="//field[@name='calculated_date']" position="attributes">
+            <attribute name="string">Fecha Contractual</attribute>
+            <attribute name="widget">date</attribute>
+          </xpath>
+          <xpath expr="//field[@name='supplier_exchange_rate']" position="attributes">
+            <attribute name="optional">hide</attribute>
+          </xpath>
+          <xpath expr="//field[@name='price_unit']" position="attributes">
+            <attribute name="string">Precio</attribute>
+          </xpath>
+          <xpath expr="//field[@name='qty_delivered']" position="attributes">
+            <attribute name="string">Entregado</attribute>
+          </xpath>
+          <xpath expr="//field[@name='forecasted_qty']" position="attributes">
+            <attribute name="string">Pronosticada</attribute>
+          </xpath>
+          <xpath expr="//field[@name='order_id']" position="before">
+            <field name="state" optional="hide"/>
+          </xpath>
+          <xpath expr="//tree[1]" position="attributes">
+            <attribute name="multi_edit">true</attribute>
+          </xpath>
+          <xpath expr="//field[@name='product_uom']" position="attributes">
+            <attribute name="readonly">1</attribute>
+          </xpath>
+          <xpath expr="//field[@name='order_id']" position="attributes">
+            <attribute name="readonly">1</attribute>
+          </xpath>
+          <xpath expr="//field[@name='product_id']" position="attributes">
+            <attribute name="readonly">1</attribute>
+          </xpath>
+          <xpath expr="//field[@name='qty_delivered']" position="attributes">
+            <attribute name="readonly">1</attribute>
+          </xpath>
+          <xpath expr="//tree[1]" position="attributes">
+            <attribute name="decoration-info">(qty_delivered &lt; product_uom_qty and state == 'sale')</attribute>
+            <attribute name="decoration-success">(qty_delivered &gt;= product_uom_qty and state == 'sale' and qty_to_invoice &gt; 0)</attribute>
+          </xpath>
+          <xpath expr="//field[@name='forecasted_qty']" position="after">
+            <field name="supplier_incoterm" string="Incoterm Compra" optional="show" attrs="{&quot;invisible&quot;: [[&quot;supplier_id&quot;,&quot;==&quot;,False]]}"/>
+            <field name="supplier_delivery_place" string="Lugar de Recogida" optional="show" attrs="{&quot;invisible&quot;: [[&quot;supplier_id&quot;,&quot;==&quot;,False]]}"/>
+          </xpath>
+          <xpath expr="//field[@name='qty_invoiced']" position="attributes">
+            <attribute name="optional">hide</attribute>
+          </xpath>
+          <xpath expr="//field[@name='qty_to_invoice']" position="attributes">
+            <attribute name="optional">hide</attribute>
+          </xpath>
+          <xpath expr="//field[@name='product_uom']" position="attributes">
+            <attribute name="invisible">1</attribute>
+          </xpath>
+          <xpath expr="//field[@name='product_uom_qty']" position="after">
+          <xpath expr="//field[@name='forecasted_qty']" position="move"/>
+          </xpath>
+          <xpath expr="//field[@name='forecasted_qty']" position="after">
+          <xpath expr="//field[@name='price_unit']" position="move"/>
+            <field name="discount" optional="show"/>
+          <xpath expr="//field[@name='purchase_price']" position="move"/>
+          </xpath>
+          <xpath expr="//field[@name='purchase_price']" position="after">
+            <field name="customer_lead" string ="Plazo Venta (días)" widget="integer" optional="show"/>
+            <field name="supplier_delivery_days" string ="Plazo Compra (días)" readonly="0" optional="show" attrs="{&quot;invisible&quot;: [[&quot;supplier_id&quot;,&quot;==&quot;,False]]}"/>
+          </xpath>
+          <xpath expr="//field[@name='customer_lead']" position="after">
+            <field name="customer_incoterm" string="Incoterm Venta" optional="show" readonly="0"/>
+            <field name="customer_delivery_place" string="Lugar de Entrega" optional="show" readonly="0"/>
+            <field name="supplier_id" string="Proveedor" optional="show"/>
+            <field name="po_comments" readonly="0" optional="show" attrs="{&quot;invisible&quot;: [[&quot;supplier_id&quot;,&quot;==&quot;,False]]}"/>
+          </xpath>
+          <xpath expr="//field[@name='calculated_date']" position="after">
+            <field name="comments" widget="text" string="Comentarios" optional="show"/>
+          </xpath>
+          <xpath expr="//field[@name='supplier_id']" position="attributes">
+              <attribute name="domain">[('is_company', '=', True)]</attribute>
+          </xpath>
+          <xpath expr="//tree" position="attributes">
+            <attribute name="limit">500</attribute>
+          </xpath>
+          <xpath expr="//field[@name='product_uom_qty']" position="after">
+          <xpath expr="//field[@name='qty_delivered']" position="move"/>
+          <xpath expr="//field[@name='qty_to_invoice']" position="move"/>
+          <xpath expr="//field[@name='qty_invoiced']" position="move"/>
+          </xpath>
+          <xpath expr="//field[@name='qty_to_invoice']" position="attributes">
+            <attribute name="string">A facturar</attribute>
+          </xpath>
+          <xpath expr="//field[@name='qty_invoiced']" position="attributes">
+            <attribute name="string">Facturado</attribute>
+          </xpath>
+          <xpath expr="//field[@name='product_uom_qty']" position="attributes">
+            <attribute name="string">Pedido</attribute>
+          </xpath>
+
+        </data>-->
