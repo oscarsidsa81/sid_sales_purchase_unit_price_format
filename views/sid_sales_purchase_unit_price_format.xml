@@ -3,7 +3,7 @@
 
         <!--SALE ORDER - FORM 	model="ir.ui.view" 	sale.order.form-->
 
-        <record id="sid_sales_unit_price_format.form" model="ir.ui.view">
+        <record id="sid_sales_purchase_unit_price_format.form_sales" model="ir.ui.view">
             <field name="name">sid_sales_unit_price_format.form</field>
             <field name="model">sale.order</field>
             <field name="priority" eval="3001"/>
@@ -28,7 +28,7 @@
 
         <!--SALE ORDER - TREE	model="ir.ui.view" 	sale.order.line-->
 
-        <record id="sid_sales_unit_price_format.tree" model="ir.ui.view">
+        <record id="sid_sales_purchase_unit_price_format.tree_sales" model="ir.ui.view">
             <field name="name">sid_sales_unit_price_format.tree</field>
             <field name="model">sale.order.line</field>
             <field name="priority" eval="2000"/>
@@ -45,7 +45,7 @@
 
         <!--PURCHASE ORDER - FORM   model="ir.ui.view" 	purchase.order.form-->
 
-        <record id="purchase_unit_price_format.form" model="ir.ui.view">
+        <record id="sid_sales_purchase_unit_price_format.form_po" model="ir.ui.view">
             <field name="name">purchase_unit_price_format.form</field>
             <field name="model">purchase.order</field>
             <field name="priority" eval="1600"/>
@@ -62,7 +62,7 @@
 
         <!--PURCHASE ORDER - TREE   model="ir.ui.view" 	purchase.order.line-->
 
-        <record id="purchase_unit_price_format.tree" model="ir.ui.view">
+        <record id="sid_sales_purchase_unit_price_format.tree_po" model="ir.ui.view">
             <field name="name">purchase_unit_price_format.tree</field>
             <field name="model">purchase.order.line</field>
             <field name="priority" eval="2000"/>
@@ -77,7 +77,7 @@
     </data>
 </odoo>
 
-
+<!--
         Odoo Studio: sale.order.form customization
 
         <data>
