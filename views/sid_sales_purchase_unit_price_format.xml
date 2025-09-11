@@ -46,7 +46,7 @@
         <!--PURCHASE ORDER - FORM   model="ir.ui.view" 	purchase.order.form-->
 
         <record id="sid_sales_purchase_unit_price_format.form_po" model="ir.ui.view">
-            <field name="name">purchase_unit_price_format.form</field>
+            <field name="name">sid_sales_purchase_unit_price_format.form_po</field>
             <field name="model">purchase.order</field>
             <field name="priority" eval="1600"/>
             <field name="inherit_id" ref="purchase.purchase_order_form"/>
@@ -63,7 +63,7 @@
         <!--PURCHASE ORDER - TREE   model="ir.ui.view" 	purchase.order.line-->
 
         <record id="sid_sales_purchase_unit_price_format.tree_po" model="ir.ui.view">
-            <field name="name">purchase_unit_price_format.tree</field>
+            <field name="name">sid_sales_purchase_unit_price_format.tree_po</field>
             <field name="model">purchase.order.line</field>
             <field name="priority" eval="2000"/>
             <field name="inherit_id" ref="purchase.purchase_order_line_tree"/>
